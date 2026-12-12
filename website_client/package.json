@@ -1,6 +1,6 @@
 {
   "name": "website_client",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.10.5",
@@ -23,7 +23,7 @@
     "react-dom": "^17.0.2",
     "react-intl": "^6.2.1",
     "react-router-dom": "^6.2.1",
-    "react-scripts": "5.0.0",
+    "react-scripts": "5.0.1",
     "react-swipeable-views": "^0.14.0",
     "recharts": "^3.10.1",
     "styled-components": "^5.3.3",
@@ -56,7 +56,21 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.7",
-    "postcss": "^8.4.14",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.1.6"
+  },
+  "overrides": {
+    "brace-expansion": "1.1.22",
+    "nth-check": "2.1.1",
+    "serialize-javascript": "7.1.5",
+    "uuid": "11.1.1",
+    "websocket-driver": "0.8.3"
+  },
+  "resolutions": {
+    "brace-expansion": "1.1.22",
+    "nth-check": "2.1.1",
+    "serialize-javascript": "7.1.5",
+    "uuid": "11.1.1",
+    "websocket-driver": "0.8.3"
   }
 }

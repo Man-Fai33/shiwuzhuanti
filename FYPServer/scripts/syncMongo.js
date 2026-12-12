@@ -25,18 +25,27 @@ if (fs.existsSync(serverEnvPath)) {
   serverEnv = dotenv.parse(fs.readFileSync(serverEnvPath));
 }
 
+function redactUri(uri) {
+  return String(uri).replace(/\/\/[^@]*@/, '//***:***@');
+}
+
 const LOCAL_URI = process.env.LOCAL_MONGODB_URI || serverEnv.LOCAL_MONGODB_URI || 'mongodb://127.0.0.1:27017/fyp';
-const REMOTE_URI = process.env.REMOTE_MONGODB_URI || rootEnv.MONGODB_URI || 'mongodb://fyp_app:JsmP6WSIacwqvhM4kyyTyn-jwsH-zeOM@100.112.67.7:27017/fyp?authSource=admin';
+const REMOTE_URI = process.env.REMOTE_MONGODB_URI || serverEnv.REMOTE_MONGODB_URI || rootEnv.REMOTE_MONGODB_URI;
 
 const direction = process.argv[2] || 'to-remote';
+
+if (!REMOTE_URI) {
+  console.error('REMOTE_MONGODB_URI is not set. Add it to the environment or .env (see .env.example).');
+  process.exit(1);
+}
 
 async function syncDatabases() {
   console.log('========================================================');
   console.log('🔄 MongoDB 資料庫同步工具');
   console.log('========================================================');
   console.log(`📌 同步方向: ${direction === 'to-remote' ? '本機 (Local) ➔ 遠端 (Tailscale 港一)' : '遠端 (Tailscale 港一) ➔ 本機 (Local)'}`);
-  console.log(`  - Local URI : ${LOCAL_URI}`);
-  console.log(`  - Remote URI: ${REMOTE_URI.replace(/\/\/.*@/, '//***:***@')}`);
+  console.log(`  - Local URI : ${redactUri(LOCAL_URI)}`);
+  console.log(`  - Remote URI: ${redactUri(REMOTE_URI)}`);
   console.log('========================================================\n');
 
   let localConn, remoteConn;

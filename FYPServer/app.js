@@ -47,10 +47,9 @@ var app = express();
 // Set strictQuery to prepare for Mongoose upgrade and suppress deprecation warning
 mongoose.set('strictQuery', false);
 
-const mongoURI = process.env.MONGODB_URI || 
-  (process.env.MONGODB_PASS 
-    ? `mongodb+srv://CMF:${process.env.MONGODB_PASS}@cluster0.vsbu5md.mongodb.net/test${process.env.MONGODB_NAME || ''}?retryWrites=true&w=majority`
-    : "mongodb://127.0.0.1:27017/fyp");
+// Full connection string, including credentials, comes from the environment.
+// Local development falls back to an unauthenticated localhost database.
+const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/fyp';
 
 mongoose.connect(mongoURI)
   .then(() => {
