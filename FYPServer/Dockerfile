@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
@@ -7,7 +7,7 @@ RUN apk --no-cache add curl
 
 # 快取 package.json 相依性安裝
 COPY package*.json ./
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 
 # 複製伺服器原始碼
 COPY . .

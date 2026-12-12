@@ -53,11 +53,10 @@ const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/fyp';
 
 mongoose.connect(mongoURI)
   .then(() => {
-    console.log("MongoDB is connected successfully to " + mongoURI.replace(/\/\/.*@/, '//***@'));
+    console.log("MongoDB connected");
   })
   .catch((error) => {
-    console.log(error);
-    console.log("Server could not be connected to MongoDB");
+    console.error("MongoDB connection failed:", error?.name || "Error");
   });
 
 const compression = require('compression');
