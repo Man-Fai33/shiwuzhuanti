@@ -7,6 +7,9 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -21,7 +24,7 @@ jobs:
 
     services:
       mongodb:
-        image: mongo:6.0
+        image: mongo:8.0
         ports:
           - 27017:27017
         options: >-
@@ -34,16 +37,16 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: ⚙️ Setup Node.js 18
+      - name: ⚙️ Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
           cache: 'npm'
-          cache-dependency-path: FYPServer/package.json
+          cache-dependency-path: FYPServer/package-lock.json
 
       - name: 📦 Install Backend Dependencies
         working-directory: ./FYPServer
-        run: npm install
+        run: npm ci
 
       - name: 🔍 Node.js Code Syntax Check
         working-directory: ./FYPServer
@@ -70,21 +73,24 @@ jobs:
   frontend-build:
     name: ⚛️ Frontend Build & Optimization
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
 
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: ⚙️ Setup Node.js 18
+      - name: ⚙️ Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
           cache: 'npm'
-          cache-dependency-path: website_client/package.json
+          cache-dependency-path: website_client/package-lock.json
 
       - name: 📦 Install Frontend Dependencies
         working-directory: ./website_client
-        run: npm install
+        run: npm ci
 
       - name: 🏗️ Compile React Production Build
         working-directory: ./website_client
@@ -123,7 +129,8 @@ jobs:
       - name: 📝 Validate Docker Compose Specification
         run: |
           mkdir -p FYPServer/public/images
-          docker compose config
+          cp .env.example .env
+          docker compose config --quiet
           echo "✅ docker-compose.yml configuration is valid."
 
       - name: 🔨 Build FYPServer Docker Image

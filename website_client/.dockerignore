@@ -3,6 +3,7 @@ build
 npm-debug.log
 .git
 .gitignore
-.env.local
+.env
+.env.*
 .DS_Store
 *.log

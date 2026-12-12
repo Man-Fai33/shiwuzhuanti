@@ -13,7 +13,9 @@ router.post('/', function (req, res) {
     try {
         console.log('====================================');
 
-        if (name == "123" && password == "234") {
+        const authUser = process.env.AUTH_DEMO_USER;
+        const authPassword = process.env.AUTH_DEMO_PASSWORD;
+        if (authUser && authPassword && name == authUser && password == authPassword) {
             var token = jwt.sign({ name: name }, config.KEY, { expiresIn: config.TimeOut });
         }
         console.log('====================================');

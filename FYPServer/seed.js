@@ -1,5 +1,7 @@
+const path = require('path');
 const mongoose = require('mongoose');
-require('dotenv').config();
+require('dotenv').config({ path: path.resolve(__dirname, './.env') });
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const User = require('./models/user');
 const Market = require('./models/market');
@@ -18,26 +20,34 @@ async function seed() {
     // 1. Seed Users
     const existingAdmin = await User.findOne({ email: 'admin@example.com' });
     if (!existingAdmin) {
+        const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+        if (!adminPassword) {
+            throw new Error('SEED_ADMIN_PASSWORD must be set to create the demo admin user. See .env.example.');
+        }
         await new User({
             username: '系統管理員',
             email: 'admin@example.com',
-            password: 'admin',
+            password: adminPassword,
             role: 'admin',
             phone: '0900000000',
             gender: true,
             introduction: '平台管理人員',
             location: 'Taipei'
         }).save();
-        console.log('[Seed] Admin user created: admin@example.com / admin');
+        console.log('[Seed] Admin user created: admin@example.com');
     }
 
     const existingUser = await User.findOne({ email: 'user@example.com' });
     let testUserId = null;
     if (!existingUser) {
+        const userPassword = process.env.SEED_USER_PASSWORD;
+        if (!userPassword) {
+            throw new Error('SEED_USER_PASSWORD must be set to create the demo user. See .env.example.');
+        }
         const u = await new User({
             username: '夜市小達人',
             email: 'user@example.com',
-            password: 'user123',
+            password: userPassword,
             role: 'user',
             phone: '0912345678',
             gender: true,
@@ -45,7 +55,7 @@ async function seed() {
             location: 'Taipei'
         }).save();
         testUserId = u._id;
-        console.log('[Seed] Regular user created: user@example.com / user123');
+        console.log('[Seed] Regular user created: user@example.com');
     } else {
         testUserId = existingUser._id;
     }

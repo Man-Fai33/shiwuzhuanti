@@ -1,5 +1,7 @@
+const path = require('path');
 const mongoose = require('mongoose');
-require('dotenv').config();
+require('dotenv').config({ path: path.resolve(__dirname, './.env') });
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const User = require('./models/user');
 const Market = require('./models/market');
@@ -23,10 +25,14 @@ async function seedFull() {
     // 2. 建立/更新管理員與會員帳號
     let admin = await User.findOne({ email: 'admin@example.com' });
     if (!admin) {
+        const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+        if (!adminPassword) {
+            throw new Error('SEED_ADMIN_PASSWORD must be set to create the demo admin user. See .env.example.');
+        }
         admin = await new User({
             username: '夜市管理處',
             email: 'admin@example.com',
-            password: 'admin',
+            password: adminPassword,
             role: 'admin',
             phone: '02-23888888',
             gender: true,
@@ -38,10 +44,14 @@ async function seedFull() {
 
     let regularUser = await User.findOne({ email: 'user@example.com' });
     if (!regularUser) {
+        const userPassword = process.env.SEED_USER_PASSWORD;
+        if (!userPassword) {
+            throw new Error('SEED_USER_PASSWORD must be set to create the demo user. See .env.example.');
+        }
         regularUser = await new User({
             username: '夜市饕客小當家',
             email: 'user@example.com',
-            password: 'user123',
+            password: userPassword,
             role: 'user',
             phone: '0912-345-678',
             gender: true,
